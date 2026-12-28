@@ -62,6 +62,7 @@
   "cancel": "Otkažite",
   "required_billing_fields": "Molimo ispunite sva obavezna polja za naplatu",
   "required_shipping_fields": "Molimo ispunite sva obavezna polja dostave",
+  "duplicate_address_lines": "Molimo unesite različitu adresu u svaki redak adrese",
   "execution_error": "Greška izvođenja",
   "delivery_date": "Datum dostave",
   "select_language_label": "Odaberite jezik za nastavak",

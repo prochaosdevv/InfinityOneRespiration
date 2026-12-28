@@ -1,27 +1,18 @@
 'use client'
 
+import { useEffect } from 'react'
 import { useRouter } from 'next/navigation'
-import Header from '@/components/header'
-import CartView from '@/components/shop/cart-view'
+import { useCart } from '@/context/cart-context'
 
+// The cart is a side panel, not a page. Links to /cart open the shop with the panel showing.
 export default function CartPage() {
   const router = useRouter()
+  const { setCartOpen } = useCart()
 
-  const handleContinueShopping = () => {
-    router.push('/shopping')
-  }
+  useEffect(() => {
+    setCartOpen(true)
+    router.replace('/shopping')
+  }, [])
 
-  const handleCheckout = () => {
-    router.push('/place-order')
-  }
-
-  return (
-    <main className="min-h-screen bg-gray-50 pt-[var(--site-header-height,6.25rem)]">
-      <Header />
-      <CartView
-        onCheckout={handleCheckout}
-        onContinueShopping={handleContinueShopping}
-      />
-    </main>
-  )
+  return null
 }

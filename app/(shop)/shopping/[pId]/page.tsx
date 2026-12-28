@@ -6,7 +6,7 @@ import { X } from 'lucide-react'
 import { useCart } from '@/context/cart-context'
 import { getCart } from '@/lib/shop/cart-service'
 import { API_URL, SITE_ID } from '@/config'
-import Header from '@/components/header'
+import ShopSiteHeader from '@/components/shop/shop-site-header'
 import WarningPopup from '@/components/shop/warning-popup'
 import { Spinner } from '@/components/ui/spinner'
 
@@ -167,8 +167,8 @@ export default function AutoAddProductToCartPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-50 pt-[var(--site-header-height,6.25rem)]">
-      <Header />
+    <main className="min-h-screen bg-gray-50">
+      <ShopSiteHeader />
 
       <div className="flex flex-col items-center justify-center min-h-[70vh] px-4">
         {status === 'loading' && !warningOpen && (

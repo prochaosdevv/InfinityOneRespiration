@@ -62,6 +62,7 @@
   "cancel": "Mégse",
   "required_billing_fields": "Kérjük, töltse ki az összes kötelező számlázási mezőt",
   "required_shipping_fields": "Kérjük, töltse ki az összes kötelező szállítási mezőt",
+  "duplicate_address_lines": "Kérjük, minden címsorba eltérő címet adjon meg",
   "execution_error": "Végrehajtási hiba",
   "delivery_date": "Szállítási dátum",
   "select_language_label": "Válasszon nyelvet a folytatáshoz",

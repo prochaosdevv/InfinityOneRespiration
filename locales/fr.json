@@ -62,6 +62,7 @@
   "cancel": "Annuler",
   "required_billing_fields": "Veuillez remplir tous les champs de facturation obligatoires",
   "required_shipping_fields": "Veuillez remplir tous les champs de livraison obligatoires",
+  "duplicate_address_lines": "Veuillez saisir une adresse différente dans chaque ligne d'adresse",
   "execution_error": "Erreur d'Exécution",
   "delivery_date": "Date de Livraison",
   "select_language_label": "Sélectionnez une langue pour continuer",

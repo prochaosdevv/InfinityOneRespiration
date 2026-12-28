@@ -62,6 +62,7 @@
   "cancel": "בטל",
   "required_billing_fields": "אנא מלא את כל שדות החיוב הנדרשים",
   "required_shipping_fields": "אנא מלא את כל שדות המשלוח הנדרשים",
+  "duplicate_address_lines": "אנא הזן כתובת שונה בכל שורת כתובת",
   "execution_error": "שגיאת ביצוע",
   "delivery_date": "תאריך משלוח",
   "select_language_label": "בחר שפה להמשך",

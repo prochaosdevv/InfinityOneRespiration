@@ -62,6 +62,7 @@
   "cancel": "Annuleren",
   "required_billing_fields": "Vul alle verplichte factureringsgegevens in",
   "required_shipping_fields": "Vul alle verplichte verzendgegevens in",
+  "duplicate_address_lines": "Vul in elke adresregel een ander adres in",
   "execution_error": "Uitvoeringsfout",
   "delivery_date": "Leverdatum",
   "select_language_label": "Selecteer een taal om door te gaan",

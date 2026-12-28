@@ -62,6 +62,7 @@
   "cancel": "Batal",
   "required_billing_fields": "Harap isi semua bidang penagihan yang diperlukan",
   "required_shipping_fields": "Harap isi semua bidang pengiriman yang diperlukan",
+  "duplicate_address_lines": "Harap masukkan alamat yang berbeda di setiap baris alamat",
   "execution_error": "Kesalahan Eksekusi",
   "delivery_date": "Tanggal Pengiriman",
   "select_language_label": "Pilih bahasa untuk melanjutkan",

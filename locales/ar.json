@@ -62,6 +62,7 @@
   "cancel": "إلغاء",
   "required_billing_fields": "يرجى ملء جميع حقول الفاتورة المطلوبة",
   "required_shipping_fields": "يرجى ملء جميع حقول الشحن المطلوبة",
+  "duplicate_address_lines": "يرجى إدخال عنوان مختلف في كل سطر من سطور العنوان",
   "execution_error": "خطأ في التنفيذ",
   "delivery_date": "تاريخ التسليم",
   "select_language_label": "اختر لغة للمتابعة",

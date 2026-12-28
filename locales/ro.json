@@ -62,6 +62,7 @@
   "cancel": "Anulați",
   "required_billing_fields": "Vă rugăm să completați toate câmpurile obligatorii de facturare",
   "required_shipping_fields": "Vă rugăm să completați toate câmpurile obligatorii de livrare",
+  "duplicate_address_lines": "Vă rugăm să introduceți o adresă diferită pe fiecare linie de adresă",
   "execution_error": "Eroare de execuție",
   "delivery_date": "Data livrării",
   "select_language_label": "Selectați o limbă pentru a continua",

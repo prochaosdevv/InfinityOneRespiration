@@ -62,6 +62,7 @@
   "cancel": "İptal",
   "required_billing_fields": "Lütfen tüm zorunlu fatura alanlarını doldurun",
   "required_shipping_fields": "Lütfen tüm zorunlu kargo alanlarını doldurun",
+  "duplicate_address_lines": "Lütfen her adres satırına farklı bir adres girin",
   "execution_error": "Yürütme Hatası",
   "delivery_date": "Teslimat Tarihi",
   "select_language_label": "Devam etmek için bir dil seçin",

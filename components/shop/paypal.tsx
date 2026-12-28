@@ -415,7 +415,7 @@ export default function Paypal({
     }
 
   return (
-    <div className="mt-4">
+    <div className="shop-light mt-4 rounded-md p-3">
       {!!distributorDetail?.paypal_client_id && (
         <Script
           src={`https://www.paypal.com/sdk/js?client-id=${distributorDetail?.paypal_client_id}&currency=${distributorDetail?.selected_currency || 'USD'}&intent=capture`}

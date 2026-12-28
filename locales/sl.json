@@ -62,6 +62,7 @@
   "cancel": "Prekliči",
   "required_billing_fields": "Prosimo, izpolnite vsa obvezna polja za račun",
   "required_shipping_fields": "Prosimo, izpolnite vsa obvezna polja za pošiljanje",
+  "duplicate_address_lines": "Prosimo, v vsako vrstico naslova vnesite drugačen naslov",
   "execution_error": "Napaka pri izvajanju",
   "delivery_date": "Datum dostave",
   "select_language_label": "Izberite jezik za nadaljevanje",

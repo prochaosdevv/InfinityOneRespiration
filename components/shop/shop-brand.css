@@ -1,52 +1,74 @@
 /*
- * Plain (non-Tailwind) CSS for the shop's "brand" accent color, ported from
- * betterphysiology-shopping-cart's `--color-brand` design tokens
- * (#000000 / #111111). Written as hand-authored rules — not a Tailwind
- * `@theme` block — so it works without touching the target site's
- * app/globals.css or its Tailwind theme config. Only imported by the shop
- * route group's layout (app/(shop)/layout.tsx), so it never affects the
- * rest of the marketing site.
+ * Landing-page branding for the shop. The shop's markup uses stock Tailwind colour
+ * classes, so instead of rewriting every class this points those colours at the brand
+ * tokens from site-header.css (.io-theme), which also handle light/dark.
+ *
+ * .shop-light keeps a block in the light palette even in dark mode: printed/downloaded
+ * receipts, and payment widgets whose third-party iframes use dark text.
  */
+.shop-light{
+  --bg:#fdf6e3; --bg2:#f7ead0; --surface:#fffaf0; --surface2:#f3e6c3;
+  --ink:#211c3f; --muted:#6f6046; --line:#e0cf9f;
+  --teal:#9a6206; --teal-dark:#1b1745; --mint:#f0dfae;
+}
+.shop-theme,.shop-light{
+  --on-brand:#fff;
+  --color-black:var(--ink);
+  --color-gray-50:var(--bg);
+  --color-gray-100:var(--surface2);
+  --color-gray-200:var(--line);
+  --color-gray-300:var(--line);
+  --color-gray-400:var(--muted);
+  --color-gray-500:var(--muted);
+  --color-gray-600:var(--muted);
+  --color-gray-700:var(--ink);
+  --color-gray-800:var(--ink);
+  --color-gray-900:var(--ink);
+  --color-blue-500:var(--teal);
+  --color-blue-600:var(--teal);
+  --color-purple-200:var(--teal);
+  /* shadcn tokens used by Input, Select, Button and Toast */
+  --background:var(--surface);
+  --foreground:var(--ink);
+  --popover:var(--surface);
+  --popover-foreground:var(--ink);
+  --primary:var(--teal);
+  --primary-foreground:var(--on-brand);
+  --secondary:var(--surface2);
+  --secondary-foreground:var(--ink);
+  --muted-foreground:var(--muted);
+  --accent:var(--surface2);
+  --accent-foreground:var(--ink);
+  --border:var(--line);
+  --input:var(--line);
+  --ring:var(--saffron,#d98a12);
+  color:var(--ink);
+}
+.shop-theme{color-scheme:light dark;min-height:100vh;background:var(--bg);font-family:var(--font-manrope),system-ui,sans-serif}
+.shop-light{color-scheme:light;background:var(--surface)}
+@media (prefers-color-scheme: dark){
+  .shop-theme{--on-brand:#1b1745;--color-red-600:#f87171;--color-red-500:#f87171;--color-green-600:#4ade80}
+  .shop-light,.shop-theme [class*="bg-red-"],.shop-theme [class*="bg-green-"]{--color-red-600:#dc2626;--color-red-500:#ef4444;--color-green-600:#16a34a}
+}
 
-.bg-brand {
-  background-color: #000000;
-}
-.bg-brand\/5 {
-  background-color: rgb(0 0 0 / 0.05);
-}
-.bg-brand\/10 {
-  background-color: rgb(0 0 0 / 0.1);
-}
-.border-brand {
-  border-color: #000000;
-}
-.border-brand\/10 {
-  border-color: rgb(0 0 0 / 0.1);
-}
-.border-brand\/20 {
-  border-color: rgb(0 0 0 / 0.2);
-}
-.text-brand {
-  color: #000000;
-}
-.accent-brand {
-  accent-color: #000000;
-}
-.focus\:border-brand:focus {
-  border-color: #000000;
-}
-.hover\:bg-brand-dark:hover {
-  background-color: #111111;
-}
-.hover\:border-brand\/20:hover {
-  border-color: rgb(0 0 0 / 0.2);
-}
-.hover\:border-brand\/40:hover {
-  border-color: rgb(0 0 0 / 0.4);
-}
-.hover\:text-brand:hover {
-  color: #000000;
-}
-.hover\:text-brand-dark:hover {
-  color: #111111;
-}
+.shop-theme h1,.shop-theme h2,.shop-theme h3{font-family:var(--font-newsreader),Georgia,serif;letter-spacing:-.01em}
+.shop-theme .bg-white{background-color:var(--surface)}
+.shop-theme .bg-white\/80{background-color:color-mix(in srgb,var(--bg) 85%,transparent)}
+.shop-theme [class*="bg-black/"]{background-color:rgb(18 16 42 / .6)}
+
+/* Filled blocks (modal and table headers, tooltips) are indigo; buttons are gold. */
+.shop-theme .bg-brand,.shop-theme .bg-black,.shop-theme .bg-gray-800{background-color:var(--teal-dark);color:#fff}
+.shop-theme button.bg-brand,.shop-theme button.bg-black{border-radius:999px;background-color:var(--teal);color:var(--on-brand);font-weight:800}
+.shop-theme button.bg-brand:hover:not(:disabled),.shop-theme button.bg-black:hover:not(:disabled){filter:brightness(1.1)}
+.bg-brand\/5{background-color:color-mix(in srgb,var(--teal,#000) 5%,transparent)}
+.bg-brand\/10{background-color:color-mix(in srgb,var(--teal,#000) 10%,transparent)}
+
+.border-brand,.focus\:border-brand:focus{border-color:var(--teal,#000)}
+.border-brand\/10{border-color:color-mix(in srgb,var(--teal,#000) 10%,transparent)}
+.border-brand\/20,.hover\:border-brand\/20:hover{border-color:color-mix(in srgb,var(--teal,#000) 20%,transparent)}
+.hover\:border-brand\/40:hover{border-color:color-mix(in srgb,var(--teal,#000) 40%,transparent)}
+.text-brand,.hover\:text-brand:hover,.hover\:text-brand-dark:hover{color:var(--teal,#000)}
+.shop-theme h1.text-brand,.shop-theme h2.text-brand,.shop-theme h3.text-brand{color:var(--ink)}
+.accent-brand{accent-color:var(--teal,#000)}
+
+.shop-popover{--accent:var(--surface2);--accent-foreground:var(--ink);background:var(--surface);color:var(--ink);border-color:var(--line);font-family:var(--font-manrope),system-ui,sans-serif}

@@ -1,0 +1,37 @@
+/* Brand tokens, shared by the landing page and the site header. */
+.io-theme{
+  &{
+    --bg:#fdf6e3; --bg2:#f7ead0; --surface:#fffaf0; --surface2:#f3e6c3;
+    --ink:#211c3f; --muted:#6f6046; --line:#e0cf9f;
+    --teal:#9a6206; --teal-dark:#1b1745; --teal-mid:#3a3480; --mint:#f0dfae;
+    --amber:#b45309; --saffron:#d98a12; --gold:#e9a426; --indigo:#232055;
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    &{ --bg:#12102a; --bg2:#1a1740; --surface:#1e1a45; --surface2:#29235c; --ink:#f7ead0; --muted:#c9b992; --line:#3d3670; --mint:#2e2860; --teal:#e9a426; --teal-mid:#6b63b8; }
+  }
+}
+
+.sitenav{font-family:var(--font-manrope),system-ui,sans-serif;line-height:1.6;color:var(--ink);position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+/* Page content uses .site-container so it lines up with the header. */
+.site-container,.sitenav .sitenav-in{width:100%;max-width:1180px;margin-inline:auto;padding-inline:20px}
+.sitenav .sitenav-in{display:flex;align-items:center;gap:18px;padding-block:14px;flex-wrap:wrap}
+.sitenav .logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.sitenav .logo-mark{width:44px;height:44px;border-radius:50%;background:var(--teal-dark);color:#e9a426;border:2px solid var(--saffron);display:grid;place-items:center;font-family:var(--font-newsreader),Georgia,serif;font-size:22px;font-weight:700;flex:none}
+.sitenav .logo b{font-size:17px;line-height:1.1;display:block}
+.sitenav .logo small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:800}
+.sitenav .navlinks{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.sitenav .navlinks a,.sitenav .navlinks button{cursor:pointer;color:var(--ink);text-decoration:none;font-weight:700;font-size:14.5px;padding:10px 12px;border-radius:999px}
+.sitenav .navlinks a:hover,.sitenav .navlinks button:hover{background:var(--surface2)}
+.sitenav .cartbtn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;background:var(--teal);color:#fff;border:0;border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer;font-size:14.5px}
+.sitenav .cartbtn span{background:#fff;color:var(--teal-dark);border-radius:999px;padding:1px 8px;margin-left:6px;font-size:13px}
+.sitenav .langselect{height:44px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);padding:0 14px;font-weight:700;font-size:14.5px;box-shadow:none;cursor:pointer}
+.sitenav .langselect svg{color:var(--ink)}
+@media (prefers-color-scheme: dark){.sitenav .cartbtn{color:#1b1745}}
+@media(max-width:900px){
+  .site-container,.sitenav .sitenav-in{padding-inline:16px}
+  .sitenav .sitenav-in{gap:8px 12px;padding-block:10px}
+  .sitenav .navlinks{order:3;width:100%;margin-left:-12px}
+  .sitenav .navlinks a,.sitenav .navlinks button{padding:6px 12px}
+  .sitenav .logo{margin-right:auto}
+}

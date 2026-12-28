@@ -18,6 +18,8 @@ interface CartContextType {
     siteId?: string
   ) => Promise<void>
   getCartTotal: () => number
+  cartOpen: boolean
+  setCartOpen: (open: boolean) => void
 }
 
 const CartContext = createContext<
@@ -37,6 +39,9 @@ export function CartProvider({
     distributorDetail,
     setDistributorDetail,
   ] = useState<any>(null)
+
+  const [cartOpen, setCartOpen] =
+    useState(false)
 
   useEffect(() => {
     fetchCart()
@@ -121,6 +126,8 @@ export function CartProvider({
         fetchCart,
         fetchDistributorDetail,
         getCartTotal,
+        cartOpen,
+        setCartOpen,
       }}
     >
       {children}

@@ -62,6 +62,7 @@
   "cancel": "Kanselahin",
   "required_billing_fields": "Pakisagutan ang lahat ng kinakailangang field ng bayad",
   "required_shipping_fields": "Pakisagutan ang lahat ng kinakailangang field ng pagpapadala",
+  "duplicate_address_lines": "Pakilagay ng ibang address sa bawat linya ng address",
   "execution_error": "Error sa Pagpapatupad",
   "delivery_date": "Petsa ng Paghahatid",
   "select_language_label": "Pumili ng wika upang magpatuloy",

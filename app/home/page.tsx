@@ -1,11 +1,6 @@
-import Header from '@/components/header'
-import HomeContent from '@/components/home-content'
+import { redirect } from 'next/navigation'
 
+// The landing page lives at the site root; keep old /home links working.
 export default function Home() {
-  return (
-    <main className="min-h-screen bg-white">
-      <Header />
-      <HomeContent />
-    </main>
-  )
+  redirect('/')
 }

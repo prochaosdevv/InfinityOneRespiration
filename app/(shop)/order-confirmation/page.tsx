@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import Header from '@/components/header'
+import ShopSiteHeader from '@/components/shop/shop-site-header'
 import OrderConfirmation from '@/components/shop/order-confirmation'
 
 export default function OrderConfirmationPage() {
@@ -12,8 +12,8 @@ export default function OrderConfirmationPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-50 pt-[var(--site-header-height,6.25rem)]">
-      <Header />
+    <main className="min-h-screen bg-gray-50">
+      <ShopSiteHeader />
       <OrderConfirmation
         onContinueShopping={handleContinueShopping}
       />

@@ -10,7 +10,6 @@ import UpgradeLoginFlow from './upgrade-login-flow'
 import WarningPopup from './warning-popup'
 import ManagementWarningModal from './management-warning-modal'
 import { API_URL, SITE_ID } from '@/config'
-import { useRouter } from 'next/navigation'
 import { toast } from '@/hooks/use-toast'
 import { getSlides } from '@/data/slides'
 import { getCurrencySymbol } from '@/lib/shop/currency'
@@ -216,9 +215,8 @@ const INFO_LINKS: { label: string; slideNums: number[] }[] = [
 // ─── Main component ───────────────────────────────────────────────────────────
 
 export default function ShoppingCartNew() {
-  const { items, fetchCart, distributorDetail } = useCart()
+  const { items, fetchCart, distributorDetail, setCartOpen } = useCart()
   const { t } = useLanguage()
-  const router = useRouter()
 
   const [products, setProducts] = useState<Product[]>([])
   const [upgradeProducts, setUpgradeProducts] = useState<Product[]>([])
@@ -728,7 +726,7 @@ export default function ShoppingCartNew() {
                   </button>
                 </div>
                 <button
-                  onClick={() => router.push('/cart')}
+                  onClick={() => setCartOpen(true)}
                   className="cursor-pointer flex items-center gap-1 bg-brand text-white text-xs font-semibold px-3 py-1.5 rounded-md hover:bg-brand-dark transition-colors"
                 >
                   <CartIcon className="w-3 h-3 mr-0.5" />
@@ -826,7 +824,7 @@ export default function ShoppingCartNew() {
 
   return (
     <div className={`bg-white ${items && items.length > 0 ? 'pb-20' : ''}`}>
-      <div className={`max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4`}>
+      <div className="site-container py-4">
 
         {/* <Link
           href="/"
@@ -842,10 +840,10 @@ export default function ShoppingCartNew() {
             </p>
           )}
           </div> */}
-          <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-       <div className="grid md:grid-cols-2 gap-4 lg:gap-6 items-start">
+          <div className="relative w-full">
+       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6 items-start">
                   <div>
-                    <h1 className="text-2xl sm:text-3xl font-bold text-[rgb(77,0,77)]">{t('hero_title')}</h1>
+                    <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">{t('hero_title')}</h1>
                     <p className="mt-1 text-sm text-black">
                       {t('hero_desc_line1')}
                       <br/>
@@ -882,7 +880,7 @@ export default function ShoppingCartNew() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-[60%_40%] gap-10 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-10 items-start">
           {/* Left — product listing */}
           <div className="space-y-2 text-sm mt-1">
 
@@ -954,7 +952,7 @@ export default function ShoppingCartNew() {
           </div>
 
            {/*Right - CapnoModules */}
-        <section className='mt-5 w-full'>
+        <section className='mt-1 w-full'>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-gray-200 pb-1">
             <h2 className="font-bold text-gray-900 text-base">CapnoModules™</h2>
              <p className="text-gray-600 text-xs font-bold">({t('all_application_modules')} {getCurrencySymbol(distributorDetail?.selected_currency)}{parseFloat(modulePrices)?.toFixed(2)})</p>
@@ -1123,7 +1121,7 @@ export default function ShoppingCartNew() {
       {/* Fixed bottom cart bar */}
       {items && items.length > 0 && (
         <div className="fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-gray-200 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+          <div className="site-container py-3 flex items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <span className="text-md text-gray-500">{items.length} {items.length === 1 ? t('item') : t('items')}</span>
               <span className="text-lg text-black font-bold">{t('total')}:</span>
@@ -1132,7 +1130,7 @@ export default function ShoppingCartNew() {
               </span>
             </div>
             <button
-              onClick={() => router.push('/cart')}
+              onClick={() => setCartOpen(true)}
               className="cursor-pointer flex items-center gap-2 bg-brand hover:bg-brand-dark text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors"
             >
               <CartIcon className="w-4 h-4" />

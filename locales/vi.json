@@ -62,6 +62,7 @@
   "cancel": "Hủy",
   "required_billing_fields": "Vui lòng điền vào tất cả các trường thanh toán bắt buộc",
   "required_shipping_fields": "Vui lòng điền vào tất cả các trường vận chuyển bắt buộc",
+  "duplicate_address_lines": "Vui lòng nhập địa chỉ khác nhau cho mỗi dòng địa chỉ",
   "execution_error": "Lỗi thực thi",
   "delivery_date": "Ngày giao hàng",
   "select_language_label": "Chọn ngôn ngữ để tiếp tục",

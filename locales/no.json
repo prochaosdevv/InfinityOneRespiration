@@ -62,6 +62,7 @@
   "cancel": "Avbryt",
   "required_billing_fields": "Vennligst fyll ut alle obligatoriske faktureringsfelt",
   "required_shipping_fields": "Vennligst fyll ut alle obligatoriske fraktfelt",
+  "duplicate_address_lines": "Vennligst skriv inn en annen adresse i hver adresselinje",
   "execution_error": "Kjøringsfeil",
   "delivery_date": "Leveringsdato",
   "select_language_label": "Velg et språk for å fortsette",

@@ -23,7 +23,7 @@ const SHOP_ROUTE_PREFIXES = ['/shopping', '/cart', '/place-order', '/order-confi
 
 const navLinks = [
   // { href: '/home', labelKey: 'nav_home', external: false, forceReload: false },
-  { href: '/', labelKey: 'nav_shop', external: false, forceReload: false },
+  { href: '/shopping', labelKey: 'nav_shop', external: false, forceReload: false },
   // Subscribe embeds a third-party widget script that only initializes on a genuine page load,
   // not a client-side route change, so it's forced to a full navigation here.
   // { href: '/subscribe', labelKey: 'nav_subscribe', external: false, forceReload: true },
@@ -37,7 +37,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
   const hasHomeHero = pathname === '/home'
-  const isShopRoute = pathname === '/' || SHOP_ROUTE_PREFIXES.some((prefix) => pathname?.startsWith(prefix))
+  const isShopRoute = SHOP_ROUTE_PREFIXES.some((prefix) => pathname?.startsWith(prefix))
   const { items, distributorDetail } = useCart()
   const { t, language, setLanguage } = useLanguage()
   const cartCount = items?.length || 0

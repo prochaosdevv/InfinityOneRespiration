@@ -22,7 +22,7 @@ export default function OrderConfirmation({
   const deliveryDate = new Date(today.getTime() + 6 * 24 * 60 * 60 * 1000)
 
   return (
-    <div className="max-w-6xl mx-auto px-6 py-12">
+    <div className="site-container py-12">
       {/* Success Header */}
       <div className="text-center mb-12">
         <div className="flex justify-center mb-6">
@@ -107,7 +107,7 @@ export default function OrderConfirmation({
           <hr />
           <div className="flex justify-between text-lg font-medium text-gray-900">
             <span>{t('total_amount')}</span>
-            <span className="text-[#a855f7]">${total.toFixed(2)}</span>
+            <span className="text-brand">${total.toFixed(2)}</span>
           </div>
         </div>
       </div>
@@ -127,15 +127,15 @@ export default function OrderConfirmation({
         <h3 className="font-medium text-gray-900 mb-4">{t('whats_next')}</h3>
         <ul className="space-y-3 text-gray-700">
           <li className="flex gap-3">
-            <span className="text-[#a855f7] font-medium">1.</span>
+            <span className="text-brand font-medium">1.</span>
             <span className="text-sm">{t('payment_processing')}</span>
           </li>
           <li className="flex gap-3">
-            <span className="text-[#a855f7] font-medium">2.</span>
+            <span className="text-brand font-medium">2.</span>
             <span className="text-sm">{t('tracking_number')}</span>
           </li>
           <li className="flex gap-3">
-            <span className="text-[#a855f7] font-medium">3.</span>
+            <span className="text-brand font-medium">3.</span>
             <span className="text-sm">{t('delivery_by_date')}</span>
           </li>
         </ul>
@@ -145,7 +145,7 @@ export default function OrderConfirmation({
       <div className="flex flex-col sm:flex-row gap-4">
         <Button
           onClick={onContinueShopping}
-          className="flex-1 bg-[#a855f7] hover:bg-[#9333ea] text-white transition-colors"
+          className="flex-1 bg-brand text-white transition-colors"
         >
           {t('continue_shopping')}
         </Button>

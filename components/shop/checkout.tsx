@@ -12,11 +12,9 @@ import OrderSummary from './order-summary'
 import Paypal from './paypal'
 import StripePayment from './stripe-payment'
 import MolliePayment from './mollie-payment'
-import ChangeShipping, { type ShippingOption, type ShippingChangeResult } from './change-shipping'
-import { getCurrencySymbol } from '@/lib/shop/currency'
 import { useRouter } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
-import { getStoredCustomerLogin } from '@/lib/shop/customer-login'
+import { clearStoredCustomerLogin, getStoredCustomerLogin } from '@/lib/shop/customer-login'
 
 function SearchableSelect<T>({
   options,
@@ -152,6 +150,20 @@ const countryCodeToFlag = (code?: string) => {
   return String.fromCodePoint(...[...code.toUpperCase()].map(ch => 127397 + ch.charCodeAt(0)))
 }
 
+const EMPTY_ADDRESS = {
+  fname: '',
+  lname: '',
+  company: '',
+  address_1: '',
+  address_2: '',
+  address_3: '',
+  address_4: '',
+  city: '',
+  postal: '',
+  phone: '',
+  email: '',
+}
+
 export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
   const { items } = useCart()
   const { t } = useLanguage()
@@ -176,9 +188,6 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
   const [next, setNext] = useState(false)
   const [orderId, setOrderId] = useState<string | null>(null)
   const [shipping, setShipping] = useState<number | null>(null)
-  const [shippingOptions, setShippingOptions] = useState<ShippingOption[]>([])
-  const [shippingNew, setShippingNew] = useState('')
-  const [deliveryDate, setDeliveryDate] = useState<string | null>(null)
   const [itemTotalAmount, setItemTotalAmount] = useState<number | null>(null)
   const [totalAmount, setTotalAmount] = useState<number | null>(null)
   const [errorText, setErrorText] = useState<string | null>(null)
@@ -191,38 +200,15 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
   const [discountError, setDiscountError] = useState<string | null>(null)
 
   // Billing form data
-  const [billingData, setBillingData] = useState({
-    fname: '',
-    lname: '',
-    company: '',
-    address_1: '',
-    address_2: '',
-    address_3: '',
-    address_4: '',
-    city: '',
-    postal: '',
-    phone: '',
-    email: '',
-  })
+  const [billingData, setBillingData] = useState(EMPTY_ADDRESS)
 
   // Shipping form data (when different from billing)
-  const [shippingData, setShippingData] = useState({
-    fname: '',
-    lname: '',
-    company: '',
-    address_1: '',
-    address_2: '',
-    address_3: '',
-    address_4: '',
-    city: '',
-    postal: '',
-    phone: '',
-    email: '',
-  })
+  const [shippingData, setShippingData] = useState(EMPTY_ADDRESS)
   // Prefill billing/shipping from a persisted "existing customer" login
   // (set by UpgradeLoginFlow) so returning customers don't retype their address.
   const storedLoginRef = useRef(getStoredCustomerLogin())
   const billingPrefilledRef = useRef(false)
+  const [prefilled, setPrefilled] = useState(false)
 
   useEffect(() => {
     const login = storedLoginRef.current
@@ -232,6 +218,7 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
     if (!billing) return
 
     billingPrefilledRef.current = true
+    setPrefilled(true)
 
     setBillingData({
       fname: billing.fname || login.user?.firstname || '',
@@ -265,6 +252,19 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
       })
     }
   }, [])
+
+  const clearSavedDetails = () => {
+    clearStoredCustomerLogin()
+    storedLoginRef.current = null
+    setPrefilled(false)
+    setBillingData(EMPTY_ADDRESS)
+    setShippingData(EMPTY_ADDRESS)
+    setShipToDifferentAddress(false)
+    setSelectedCountry(null)
+    setSelectedState(null)
+    setSelectedCountryShipping(null)
+    setSelectedStateShipping(null)
+  }
 
   // Country/state selects populate asynchronously — match the stored
   // address in once each list has loaded.
@@ -421,17 +421,16 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
 
     // The distributor admin app only lets US-based distributors configure
     // per-state rates; every other distributor gets a single flat "OTHER"
-    // rate applied to shipments outside their own country. tax_country is
-    // always the distributor's own country id (never the literal 'OTHER'),
-    // so the mode is driven by whether that country is the US, not by a
-    // sentinel value.
+    // rate (the "Global Tax Percentage") applied to every order, domestic
+    // and international alike. tax_country is always the distributor's own
+    // country id (never the literal 'OTHER'), so the mode is driven by
+    // whether that country is the US, not by a sentinel value.
     if (taxCountry === 'US') {
       if (shippingCountry !== 'US') return 0
       const match = taxSettings.find(entry => entry.code === shippingState)
       if (!match) return 0
       return Number((base * match.tax / 100).toFixed(2))
     } else {
-      if (shippingCountry === normalizeTaxCountry(distributorDetail?.country)) return 0
       const match = taxSettings.find(entry => entry.code === 'OTHER')
       if (!match) return 0
       return Number((base * match.tax / 100).toFixed(2))
@@ -517,6 +516,11 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
     setShippingData(prev => ({ ...prev, [name]: value }))
   }
 
+  // Address lines 2, 3 and 4 unlock only once the line before them is filled in.
+  // A line that already has a value stays enabled so it can still be cleared.
+  const isLineEnabled = (previous: string, current: string) =>
+    Boolean(previous.trim() || current)
+
   // Build address info objects
   const billing_address_info = {
     fname: billingData.fname,
@@ -554,14 +558,29 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
     // Basic validation
     if (!billingData.fname || !billingData.lname || !billingData.address_1 ||
         !billingData.city || !billingData.postal || !billingData.phone ||
-        !billingData.email || !selectedCountry) {
+        !billingData.email || !selectedCountry ||
+        // State is required only when the selected country has states to pick from
+        (billingStates.length > 0 && !selectedState)) {
       setErrorText(t('required_billing_fields'))
       return
     }
 
     if (shipToDifferentAddress && (!shippingData.fname || !shippingData.lname ||
-        !shippingData.address_1 || !shippingData.city || !selectedCountryShipping)) {
+        !shippingData.address_1 || !shippingData.city || !selectedCountryShipping ||
+        (shippingStates.length > 0 && !selectedStateShipping))) {
       setErrorText(t('required_shipping_fields'))
+      return
+    }
+
+    // Address lines 2-4 are optional, but when filled they must not repeat an earlier line
+    const hasDuplicateLines = (d: typeof billingData) => {
+      const lines = [d.address_1, d.address_2, d.address_3, d.address_4]
+        .map(l => (l || '').trim().toLowerCase())
+        .filter(Boolean)
+      return new Set(lines).size !== lines.length
+    }
+    if (hasDuplicateLines(billingData) || (shipToDifferentAddress && hasDuplicateLines(shippingData))) {
+      setErrorText(t('duplicate_address_lines'))
       return
     }
 
@@ -569,7 +588,7 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
     setErrorText(null)
 
     try {
-      const res = await fetch(`${API_URL}/capno/distributor/shopping-cart/make-order`, {
+      const res = await fetch(`${API_URL}/distributor/shopping-cart/make-order`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -584,14 +603,6 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
 
       if (data.status) {
         setLoading(false)
-        const options: ShippingOption[] = data.shippingResponse || []
-        // make-order applies one option by default (Ground / Worldwide Saver); find it by its charge
-        const defaultOption =
-          options.find(o => Math.abs(Number(o.total_charge) - Number(data.total_shippingRate)) < 0.005) ||
-          options[0]
-        setShippingOptions(options)
-        setShippingNew(defaultOption?.full_name || '')
-        setDeliveryDate(data.DeliveryDate || null)
         setShipping(data.total_shippingRate)
         setOrderId(data.order_id)
         setItemTotalAmount(data.total_product_price)
@@ -608,24 +619,8 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
     }
   }
 
-  const handleShippingChanged = (result: ShippingChangeResult) => {
-    const wasCheckout = checkout
-    // Payment widgets take their amounts at mount, so remount them with the new totals
-    setCheckout(false)
-    setErrorText(null)
-    setShippingNew(result.name)
-    setShipping(result.shipping)
-    setItemTotalAmount(result.itemTotal)
-    setTotalAmount(result.total)
-    setDeliveryDate(result.deliveryDate || null)
-    if (wasCheckout) setTimeout(() => setCheckout(true), 500)
-  }
-
   const handleEdit = () => {
     setNext(false)
-    setShippingOptions([])
-    setShippingNew('')
-    setDeliveryDate(null)
     setShipping(null)
     setTotalAmount(null)
     setItemTotalAmount(null)
@@ -669,7 +664,7 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
   const router = useRouter();
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div className="site-container py-4">
       <button
           onClick={onBack}
           className="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-medium text-gray-600 hover:text-black hover:border-purple-200 transition mb-4"
@@ -689,6 +684,19 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
                 <h3 className="text-base font-medium text-gray-900 mb-4 border-b border-gray-200 pb-4">
                   {t('billing_details')}
                 </h3>
+
+                {prefilled && (
+                  <p className="mb-4 text-sm text-gray-600">
+                    Filled in from your saved customer details.{' '}
+                    <button
+                      type="button"
+                      onClick={clearSavedDetails}
+                      className="cursor-pointer font-semibold text-brand underline underline-offset-2"
+                    >
+                      Not you? Clear details
+                    </button>
+                  </p>
+                )}
 
                 <div className="space-y-4">
                   <div className="grid grid-cols-2 gap-4">
@@ -745,6 +753,7 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
                   <Input
                     name="address_2"
                     value={billingData.address_2}
+                    disabled={!isLineEnabled(billingData.address_1, billingData.address_2)}
                     onChange={handleBillingChange}
                     placeholder={t('address_line_2')}
                     className="border-gray-300"
@@ -753,6 +762,7 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
                   <Input
                     name="address_3"
                     value={billingData.address_3}
+                    disabled={!isLineEnabled(billingData.address_2, billingData.address_3)}
                     onChange={handleBillingChange}
                     placeholder={t('address_line_3')}
                     className="border-gray-300"
@@ -761,6 +771,7 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
                   <Input
                     name="address_4"
                     value={billingData.address_4}
+                    disabled={!isLineEnabled(billingData.address_3, billingData.address_4)}
                     onChange={handleBillingChange}
                     placeholder={t('address_line_4')}
                     className="border-gray-300"
@@ -882,6 +893,7 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
                     <Input
                       name="address_2"
                       value={shippingData.address_2}
+                      disabled={!isLineEnabled(shippingData.address_1, shippingData.address_2)}
                       onChange={handleShippingChange}
                       placeholder={t('address_line_2')}
                       className="border-gray-300"
@@ -890,6 +902,7 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
                     <Input
                       name="address_3"
                       value={shippingData.address_3}
+                      disabled={!isLineEnabled(shippingData.address_2, shippingData.address_3)}
                       onChange={handleShippingChange}
                       placeholder={t('address_line_3')}
                       className="border-gray-300"
@@ -898,6 +911,7 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
                     <Input
                       name="address_4"
                       value={shippingData.address_4}
+                      disabled={!isLineEnabled(shippingData.address_3, shippingData.address_4)}
                       onChange={handleShippingChange}
                       placeholder={t('address_line_4')}
                       className="border-gray-300"
@@ -1038,23 +1052,6 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
                 </div>
               )}
 
-              {/* Shipping Options */}
-              {shippingOptions.length > 0 && (
-                <div className="border border-gray-200 rounded-lg p-6">
-                  <h3 className="text-base font-medium text-gray-900 border-b border-gray-200 pb-4 mb-4">
-                    {t('shipping_options')}
-                  </h3>
-                  <ChangeShipping
-                    options={shippingOptions}
-                    orderId={orderId}
-                    selected={shippingNew}
-                    currencySymbol={getCurrencySymbol(distributorDetail?.selected_currency)}
-                    onChanged={handleShippingChanged}
-                    onError={setErrorText}
-                  />
-                </div>
-              )}
-
               {/* Payment Options */}
               <div className="border border-gray-200 rounded-lg p-6">
                 <h3 className="text-base font-medium text-gray-900 border-b border-gray-200 pb-4 mb-4">
@@ -1077,7 +1074,7 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
       }
       shipping={Number(shipping || 0)}
       orderItems={items}
-      shippingNew={shippingNew}
+      shippingNew=""
       orderItemWithModulePrice={items}
       discountValue={discountAmount}
       code={discountData?.code || ''}
@@ -1099,7 +1096,7 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
     }
     shipping={Number(shipping || 0)}
     orderItems={items}
-    shippingNew={shippingNew}
+    shippingNew=""
     orderItemWithModulePrice={items}
     discountValue={discountAmount}
     code={discountData?.code || ''}
@@ -1121,7 +1118,7 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
       }
       shipping={Number(shipping || 0)}
       orderItems={items}
-      shippingNew={shippingNew}
+      shippingNew=""
       orderItemWithModulePrice={items}
       discountValue={discountAmount}
       code={discountData?.code || ''}
@@ -1150,13 +1147,11 @@ export default function Checkout({ onPlaceOrder, onBack }: CheckoutProps) {
           subtotal={subtotal}
           shipping={shipping}
           shippingType={
-            shippingNew ||
             (() => {
               const country = shipToDifferentAddress ? selectedCountryShipping?.code : selectedCountry?.code
               return country === normalizeTaxCountry(distributorDetail?.country) ? 'Domestic' : 'International'
             })()
           }
-          deliveryDate={deliveryDate}
           totalAmount={totalAmount}
           itemTotalAmount={itemTotalAmount}
           taxAmount={taxAmount}

@@ -319,7 +319,7 @@ export default function ViewOrderPage() {
         </div>
 
         {/* ── Receipt Card ── */}
-        <div ref={receiptRef} className="max-w-4xl mx-auto bg-white rounded-xl shadow-xl overflow-hidden receipt-card">
+        <div ref={receiptRef} className="shop-light max-w-4xl mx-auto bg-white rounded-xl shadow-xl overflow-hidden receipt-card">
 
           {/* Header bar */}
           <div className="bg-black px-8 py-5">

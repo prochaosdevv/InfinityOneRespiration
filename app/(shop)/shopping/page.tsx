@@ -1,6 +1,6 @@
 'use client'
 
-import Header from '@/components/header'
+import ShopSiteHeader from '@/components/shop/shop-site-header'
 import ProductGallery from '@/components/product-gallery'
 import ShoppingCartNew from '@/components/shop/shopping-cart-new'
 import { useCart } from '@/context/cart-context'
@@ -13,8 +13,8 @@ export default function ShoppingCartPage() {
 
   if (isCustomGateway) {
     return (
-      <main className="min-h-screen bg-gray-50 pt-[var(--site-header-height,6.25rem)]">
-        <Header />
+      <main className="min-h-screen bg-gray-50">
+        <ShopSiteHeader />
         <div className="flex flex-col items-center justify-center min-h-[70vh] px-4">
           <div className="bg-white rounded-2xl shadow-md p-10 flex flex-col items-center gap-4 max-w-md w-full text-center">
             <div className="text-5xl">🛒</div>
@@ -29,8 +29,8 @@ export default function ShoppingCartPage() {
   }
 
   return (
-    <main className="min-h-screen pt-[var(--site-header-height,6.25rem)]">
-      <Header />
+    <main className="min-h-screen">
+      <ShopSiteHeader />
      
       <ShoppingCartNew />
     </main>

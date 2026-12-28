@@ -62,6 +62,7 @@
   "cancel": "Peruuta",
   "required_billing_fields": "Täytä kaikki pakolliset laskutuskentät",
   "required_shipping_fields": "Täytä kaikki pakolliset toimituskentät",
+  "duplicate_address_lines": "Anna jokaiselle osoiteriville eri osoite",
   "execution_error": "Suoritusvirhe",
   "delivery_date": "Toimituspäivä",
   "select_language_label": "Valitse kieli jatkaaksesi",

@@ -62,6 +62,7 @@
   "cancel": "Annuller",
   "required_billing_fields": "Udfyld venligst alle obligatoriske faktureringsfelter",
   "required_shipping_fields": "Udfyld venligst alle obligatoriske fragtfelter",
+  "duplicate_address_lines": "Indtast venligst en anden adresse i hver adresselinje",
   "execution_error": "Udførelsesfejl",
   "delivery_date": "Leveringsdato",
   "select_language_label": "Vælg et sprog for at fortsætte",

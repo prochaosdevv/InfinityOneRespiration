@@ -62,6 +62,7 @@
   "cancel": "Zrušit",
   "required_billing_fields": "Vyplňte prosím všechna povinná fakturační pole",
   "required_shipping_fields": "Vyplňte prosím všechna povinná pole dopravy",
+  "duplicate_address_lines": "Zadejte prosím v každém řádku adresy jinou adresu",
   "execution_error": "Chyba provedení",
   "delivery_date": "Datum doručení",
   "select_language_label": "Vyberte jazyk pro pokračování",

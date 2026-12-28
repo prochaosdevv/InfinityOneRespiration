@@ -1,7 +1,7 @@
 'use client'
 
 import { useRouter } from 'next/navigation'
-import Header from '@/components/header'
+import ShopSiteHeader from '@/components/shop/shop-site-header'
 import Checkout from '@/components/shop/checkout'
 import MollieReturnHandler from '@/components/shop/mollie-return-handler'
 
@@ -17,8 +17,8 @@ export default function PlaceOrderPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-50 pt-[var(--site-header-height,6.25rem)]">
-      <Header />
+    <main className="min-h-screen bg-gray-50">
+      <ShopSiteHeader />
       <MollieReturnHandler />
       <Checkout
         onPlaceOrder={handlePlaceOrder}

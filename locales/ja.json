@@ -62,6 +62,7 @@
   "cancel": "キャンセル",
   "required_billing_fields": "請求先の必須項目を入力してください",
   "required_shipping_fields": "配送先の必須項目を入力してください",
+  "duplicate_address_lines": "各住所欄には異なる住所を入力してください",
   "execution_error": "実行エラー",
   "delivery_date": "配送日",
   "select_language_label": "続行するには言語を選択してください",

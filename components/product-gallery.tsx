@@ -30,8 +30,8 @@ export default function ProductGallery({
             key={img.src}
             onClick={() => setActive(idx)}
             aria-label={`Show ${img.alt}`}
-            className={`relative aspect-[16/9] w-16 sm:w-20 lg:w-24 shrink-0 overflow-hidden rounded-md ${img.bg} ring-2 transition cursor-pointer ${
-              active === idx ? 'ring-[rgb(77,0,77)]' : 'ring-black/10 hover:ring-black/30'
+            className={`relative aspect-[16/9] w-16 sm:w-20 lg:w-24 sm:shrink-0 overflow-hidden rounded-md ${img.bg} ring-2 transition cursor-pointer ${
+              active === idx ? 'ring-[var(--teal,rgb(77,0,77))]' : 'ring-black/10 hover:ring-black/30'
             }`}
           >
             <Image

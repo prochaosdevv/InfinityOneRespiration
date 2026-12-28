@@ -62,6 +62,7 @@
   "cancel": "Avbryt",
   "required_billing_fields": "Vänligen fyll i alla obligatoriska faktureringsfält",
   "required_shipping_fields": "Vänligen fyll i alla obligatoriska leveransfält",
+  "duplicate_address_lines": "Vänligen ange en annan adress på varje adressrad",
   "execution_error": "Körningsfel",
   "delivery_date": "Leveransdatum",
   "select_language_label": "Välj ett språk för att fortsätta",

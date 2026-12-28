@@ -285,7 +285,7 @@ function CardForm({
       onSubmit={handleSubmit}
       className="space-y-4"
     >
-      <div className="rounded-md border border-gray-300 p-3">
+      <div className="shop-light rounded-md border border-gray-300 p-3">
         <CardElement
           options={{
             style: {

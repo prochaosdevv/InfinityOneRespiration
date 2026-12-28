@@ -154,7 +154,7 @@ export default function AddModulePaypal({
         <p className="text-sm text-center text-gray-500 mb-3">Processing payment...</p>
       )}
 
-      <div ref={paypalRef} />
+      <div ref={paypalRef} className="shop-light rounded-md p-3 empty:hidden" />
 
       {!paypalLoaded && (
         <Button disabled className="w-full">Loading PayPal...</Button>
