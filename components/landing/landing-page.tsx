@@ -209,7 +209,7 @@ export default function LandingPage() {
               <p>
                 Infinity One Respiration · Santa Fe, New Mexico
                 <br />
-                infinityone.respiration.com
+                infinityonerespiration.com
               </p>
               <nav className="foot-links" aria-label="Footer" style={{ marginTop: 18 }}>
                 {NAV.map((l) => (
@@ -224,7 +224,7 @@ export default function LandingPage() {
           <div className="foot-bottom">
             <span>
               © 2026 Infinity One Respiration — a DBA of Infinity Real Estate Investments Inc., Santa Fe, NM ·
-              infinityone.respiration.com
+              infinityonerespiration.com
             </span>
             <span>
               CapnoGO® &amp; CapnoLearning® are trademarks of Better Physiology Ltd. Wellness learning device — not a

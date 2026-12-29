@@ -213,7 +213,7 @@ export function VideoFeature() {
         <div className="bookend">
           <b>
             “I&apos;m Andrew Leyba, here with Dr. Peter Litchfield. For more information, come to
-            infinityone.respiration.com. We&apos;ll see you there.”
+            infinityonerespiration.com. We&apos;ll see you there.”
           </b>
         </div>
       </div>
@@ -230,7 +230,7 @@ export function ContactForm() {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
     const field = (name: string) => String(data.get(name) ?? '').trim()
-    const subject = `CapnoGO inquiry from infinityone.respiration.com — ${field('name')}`
+    const subject = `CapnoGO inquiry from infinityonerespiration.com — ${field('name')}`
     const body = `Name: ${field('name')}\nEmail: ${field('email')}\n\n${field('message')}`
     window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setSubmitted(true)
