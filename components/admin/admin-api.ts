@@ -1,7 +1,7 @@
-import { API_URL, CONTENT_API_URL, SITE_ID } from '@/config'
+import { CONTENT_API_URL, SITE_ID } from '@/config'
 import { changedOnly, withDefaults, type LandingContent } from '@/lib/landing-content'
 
-/** The login is missing, has expired, or doesn't own this site. */
+/** The login is missing, has expired or was removed. */
 export class LoginNeeded extends Error {}
 
 async function call(url: string, token?: string, init: RequestInit = {}) {
@@ -27,10 +27,9 @@ const json = (method: string, body: unknown): RequestInit => ({
   body: JSON.stringify(body),
 })
 
-/** Signs in with the distributor's own account and checks that it owns this site. */
+/** Signs in with a login from infinityone-api. */
 export async function login(email: string, password: string): Promise<string> {
-  const { accessToken } = await call(`${API_URL}/distributor/new/login`, undefined, json('POST', { email, password }))
-  await checkAccess(accessToken)
+  const { accessToken } = await call(`${CONTENT_API_URL}/login`, undefined, json('POST', { email, password }))
   return accessToken
 }
 
@@ -44,7 +43,7 @@ export function isExpired(token: string): boolean {
   }
 }
 
-export const checkAccess = (token: string) => call(`${API_URL}/site-access/${SITE_ID}`, token)
+export const checkLogin = (token: string) => call(`${CONTENT_API_URL}/login`, token)
 
 export const loadContent = async () => withDefaults((await call(`${CONTENT_API_URL}/site-content/${SITE_ID}/landing`)).data)
 

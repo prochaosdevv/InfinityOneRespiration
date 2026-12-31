@@ -5,7 +5,7 @@ import { ContentProvider } from '@/components/landing/content'
 import LandingPage from '@/components/landing/landing-page'
 import { BRAND_THEME_CLASS } from '@/components/site-theme'
 import { escapeText, listItems, plainText, withItem, type LandingContent, type ListName } from '@/lib/landing-content'
-import { checkAccess, isExpired, loadContent, login, LoginNeeded, saveContent, uploadFile } from './admin-api'
+import { checkLogin, isExpired, loadContent, login, LoginNeeded, saveContent, uploadFile } from './admin-api'
 import './admin.css'
 
 const TOKEN_KEY = 'distributor_editor_token'
@@ -127,7 +127,7 @@ export default function LandingEditor() {
     const stored = localStorage.getItem(TOKEN_KEY)
     if (!stored) return setToken(null)
     if (isExpired(stored)) return showError(new LoginNeeded(EXPIRED))
-    checkAccess(stored).then(
+    checkLogin(stored).then(
       () => setToken(stored),
       (err) => {
         setToken(null)
