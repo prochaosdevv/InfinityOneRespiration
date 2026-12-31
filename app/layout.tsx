@@ -3,6 +3,8 @@ import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { CartProvider } from '@/context/cart-context'
 import { LanguageProvider } from '@/context/language-context'
+import { ContentProvider } from '@/components/landing/content'
+import { getLandingContent } from '@/lib/landing-content-server'
 import DynamicHead from '@/components/shop/dynamic-head'
 
 export const metadata: Metadata = {
@@ -28,7 +30,7 @@ export const viewport: Viewport = {
   ],
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode
@@ -39,7 +41,7 @@ export default function RootLayout({
         <LanguageProvider>
           <CartProvider>
             <DynamicHead />
-            {children}
+            <ContentProvider content={await getLandingContent()}>{children}</ContentProvider>
           </CartProvider>
         </LanguageProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}

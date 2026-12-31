@@ -1,12 +1,13 @@
 'use client'
 
 import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { escapeText } from '@/lib/landing-content'
 import { VideoModal } from '@/components/ui/video-modal'
-
-const CONTACT_EMAIL = 'andrewleybasells@gmail.com'
+import { ActionButton, AddItem, ContentImage, ItemTools, OptionalImage, T, UploadButton, useContent } from './content'
 
 /** Illustrative readout over the hero photo — simulated values, not sensor data. */
 export function LiveCard() {
+  const { edit } = useContent()
   const [t, setT] = useState(0)
 
   useEffect(() => {
@@ -15,11 +16,11 @@ export function LiveCard() {
   }, [])
 
   return (
-    <div className="live-card" aria-hidden="true">
+    <div className="live-card" aria-hidden={!edit}>
       <div className="live-card-top">
-        <b>Live breathing</b>
+        <b><T k="live.title" /></b>
         <span className="petco">
-          {(38.2 + Math.sin(t) * 1.1).toFixed(1)} <small>PetCO₂ mmHg</small>
+          {(38.2 + Math.sin(t) * 1.1).toFixed(1)} <small><T k="live.unit" /></small>
         </span>
       </div>
       <svg viewBox="0 0 320 56" width="100%" height="56">
@@ -32,15 +33,17 @@ export function LiveCard() {
         />
       </svg>
       <div className="live-meta">
-        <span>Breaths/min {(13.8 + Math.sin(t * 0.7) * 0.9).toFixed(1)}</span>
-        <span>Capnia Index 92</span>
-        <span>Pattern: Steady</span>
+        <span><T k="live.breaths" /> {(13.8 + Math.sin(t * 0.7) * 0.9).toFixed(1)}</span>
+        <span><T k="live.index" /></span>
+        <span><T k="live.pattern" /></span>
       </div>
     </div>
   )
 }
 
-const BREATH_IDLE = { phase: 'Try it', label: 'Breathe with the circle', scale: 1 }
+type BreathPhase = 'idle' | 'inhale' | 'hold' | 'exhale' | 'done' | 'paused'
+
+const BREATH_IDLE: { phase: BreathPhase; scale: number } = { phase: 'idle', scale: 1 }
 
 export function BreathDemo() {
   const [running, setRunning] = useState(false)
@@ -51,17 +54,17 @@ export function BreathDemo() {
     let timers: ReturnType<typeof setTimeout>[] = []
 
     const cycle = () => {
-      setStep({ phase: 'Inhale', label: 'Slow, small breath in', scale: 1.18 })
+      setStep({ phase: 'inhale', scale: 1.18 })
       timers = [
-        setTimeout(() => setStep({ phase: 'Let go', label: 'No forcing — just release', scale: 1.22 }), 4000),
-        setTimeout(() => setStep({ phase: 'Exhale', label: 'Easy breath out', scale: 1 }), 5500),
+        setTimeout(() => setStep({ phase: 'hold', scale: 1.22 }), 4000),
+        setTimeout(() => setStep({ phase: 'exhale', scale: 1 }), 5500),
         setTimeout(cycle, 9500),
       ]
     }
     cycle()
 
     const end = setTimeout(() => {
-      setStep({ phase: 'Done', label: 'Session complete', scale: 1 })
+      setStep({ phase: 'done', scale: 1 })
       setRunning(false)
     }, 60000)
 
@@ -72,7 +75,7 @@ export function BreathDemo() {
   }, [running])
 
   const toggle = () => {
-    if (running) setStep({ phase: 'Paused', label: 'Breathe normally', scale: 1 })
+    if (running) setStep({ phase: 'paused', scale: 1 })
     setRunning(!running)
   }
 
@@ -81,140 +84,122 @@ export function BreathDemo() {
       <div>
         <div className="breath-circle" style={{ transform: `scale(${step.scale})`, margin: '0 auto' }}>
           <div>
-            <span>{step.phase}</span>
-            <b>{step.label}</b>
+            <span><T k={`breath.${step.phase}.phase`} /></span>
+            <b><T k={`breath.${step.phase}.label`} /></b>
           </div>
         </div>
         <div style={{ textAlign: 'center', marginTop: 18 }}>
-          <button className="btn btn-teal" type="button" onClick={toggle}>
-            {running ? 'Stop' : 'Start a 1-minute reset'}
-          </button>
+          <ActionButton className="btn btn-teal" onClick={toggle}>
+            <T k={running ? 'breath.stop' : 'breath.start'} />
+          </ActionButton>
         </div>
       </div>
     </div>
   )
 }
 
-const AUDIENCES = [
-  {
-    tab: 'Athletes & performance',
-    title: 'Observe your breathing in training',
-    body: 'Athletes and coaches use CapnoGO in training to display end-tidal CO2, breath rate, and breathing pattern live on screen. Sessions can be recorded and reviewed afterwards, so learners can connect what they were doing with what the display showed.',
-    quote: "“Breathing harder isn't breathing better. The display lets you observe your pattern while you train.”",
-    cite: 'Education use: live display for learning and review during training',
-  },
-  {
-    tab: 'First responders & tactical',
-    title: 'Observe breathing during training',
-    body: 'In classroom and scenario training, responders can observe end-tidal CO2, breath rate, and breathing pattern live on screen while they practise breathing exercises. Instructors and learners can review the recorded trace together afterwards. CapnoGO is presented for education and measurement during training.',
-    quote: '“Seeing the trace live helps learners connect what they are doing with what the display shows during training.”',
-    cite: 'Education use: display for learning and review in training — not field monitoring',
-  },
-  {
-    tab: 'Therapists — anxiety & panic',
-    title: 'Observe breathing patterns in session',
-    body: 'Therapists who include breathing education in their work can use CapnoGO to display end-tidal CO2 and breathing pattern during guided practice, so client and practitioner can observe the same trace together. Sessions can be saved and reviewed as part of that educational work.',
-    quote: '“Seeing the same trace together gives client and practitioner a shared reference for discussing breathing patterns.”',
-    cite: 'Education use: shared display for learning and review. Wellness learning device — not a medical monitor',
-  },
-  {
-    tab: 'Birthing & hospitals',
-    title: 'Teach labor breathing you can actually see',
-    body: 'Labor breathing is often taught in prenatal classes. CapnoGO can be used in prenatal education and staff training to display breathing pattern and end-tidal CO2 during classroom practice, so learners can observe the trace while they practise, before labor day.',
-    quote: '“Practice with feedback in the classroom, so learners can see their breathing pattern while they learn.”',
-    cite: 'Framing: education & training — not bedside monitoring',
-  },
-  {
-    tab: 'Wellness & recovery',
-    title: 'Learn about your own breathing pattern',
-    body: 'Wellness and recovery settings use CapnoGO for breathing education. Learners record a short practice session — at rest, talking, and during recovery — and review end-tidal CO2, breath rate, and pattern together. It is a way to learn about your own breathing behavior.',
-    quote: '“Learning to observe your breathing pattern is the starting point — the display makes that observation concrete.”',
-    cite: 'Wellness learning device — not a medical monitor',
-  },
-]
-
 export function AudienceTabs() {
-  const [index, setIndex] = useState(0)
-  const active = AUDIENCES[index]
+  const audiences = useContent().items('audiences')
+  const [selected, setSelected] = useState(audiences[0])
+  const active = audiences.includes(selected) ? selected : audiences[0]
 
   return (
     <>
       <div className="aud-tabs" role="group" aria-label="Audiences">
-        {AUDIENCES.map((a, i) => (
-          <button
-            key={a.tab}
-            type="button"
-            aria-pressed={i === index}
-            className={`aud-tab${i === index ? ' active' : ''}`}
-            onClick={() => setIndex(i)}
+        {audiences.map((a) => (
+          <ActionButton
+            key={a}
+            activeInEditor
+            aria-pressed={a === active}
+            className={`aud-tab${a === active ? ' active' : ''}`}
+            onClick={() => setSelected(a)}
           >
-            {a.tab}
-          </button>
+            <T k={`${a}.tab`} />
+          </ActionButton>
         ))}
+        <AddItem list="audiences" label="Add tab" />
       </div>
+      {active && (
       <div className="aud-panel" aria-live="polite">
         <div>
-          <h3>{active.title}</h3>
-          <p>{active.body}</p>
+          <OptionalImage key={active} k={`${active}.image`} />
+          <h3><T k={`${active}.title`} /></h3>
+          <p><T k={`${active}.body`} /></p>
         </div>
         <div>
           <p className="aud-quote">
-            {active.quote}
-            <small>{active.cite}</small>
+            <T k={`${active}.quote`} />
+            <small><T k={`${active}.cite`} /></small>
           </p>
         </div>
+        <ItemTools list="audiences" id={active} />
       </div>
+      )}
     </>
   )
 }
 
-// Add new conversations here; the first one also plays from the photo.
-const VIDEOS = [
-  {
-    title: 'Your Breathing Could Be the Source of Your Problems',
-    body: 'A short on-camera introduction, followed by an interview clip about breathing and the problems people rarely connect to it.',
-    duration: '3 min 16 sec',
-    url: '/landing/breathing-causing-stress-with-oncamera-intro.mp4',
-  },
-]
+/** Upload a video or paste a link to one. Editor only. */
+function VideoSource({ id }: { id: string }) {
+  const { plain, edit } = useContent()
+  if (!edit) return null
+  const key = `${id}.url`
+  return (
+    <div className="io-video">
+      <UploadButton k={key} accept="video/mp4,video/webm" label={plain(key) ? 'Replace video' : 'Upload video'} />
+      <span>or link</span>
+      <input
+        type="url"
+        aria-label="Video link"
+        placeholder="YouTube, Vimeo or MP4 link"
+        value={plain(key)}
+        onChange={(e) => edit.set(key, escapeText(e.target.value.trim()))}
+      />
+      {!plain(key) && <em>Visitors won&apos;t see this until it has a video.</em>}
+    </div>
+  )
+}
 
 export function VideoFeature() {
-  const [active, setActive] = useState<(typeof VIDEOS)[number] | null>(null)
+  const { plain, items, edit } = useContent()
+  const videos = items('videos').filter((v) => edit || plain(`${v}.url`))
+  const [active, setActive] = useState<{ title: string; url: string } | null>(null)
+  const play = (v: string) => setActive({ title: plain(`${v}.title`), url: plain(`${v}.url`) })
 
   return (
     <div className="int-grid">
       <figure style={{ margin: 0 }}>
-        <button
-          type="button"
+        <ActionButton
           className="int-photo"
-          onClick={() => setActive(VIDEOS[0])}
-          aria-label={`Play video: ${VIDEOS[0].title}`}
+          disabled={!videos.length}
+          onClick={() => play(videos[0])}
+          aria-label={`Play video: ${plain(`${videos[0]}.title`)}`}
         >
-          <img src="/landing/interview.webp" alt="" loading="lazy" />
-          <span className="playbadge" aria-hidden="true">▶</span>
-        </button>
+          <ContentImage k="videos.image" alt="" />
+          {videos.length > 0 && <span className="playbadge" aria-hidden="true">▶</span>}
+        </ActionButton>
         <figcaption style={{ fontSize: 13, color: 'var(--muted)', marginTop: 8 }}>
-          Andrew Leyba with Dr. Peter Litchfield — new conversations posted here first.
+          <T k="videos.caption" />
         </figcaption>
       </figure>
       <div>
         <div className="episodes">
-          {VIDEOS.map((v, i) => (
-            <button type="button" className="episode" key={v.url} onClick={() => setActive(v)}>
+          {videos.map((v, i) => (
+            <ActionButton className="episode" key={v} onClick={() => play(v)}>
               <span className="ep-num">{String(i + 1).padStart(2, '0')}</span>
               <span>
-                <span className="ep-status">▶ Watch · {v.duration}</span>
-                <span className="ep-title">{v.title}</span>
-                <span className="ep-body">{v.body}</span>
+                <span className="ep-status"><T k="videos.watch" /> · <T k={`${v}.duration`} /></span>
+                <span className="ep-title"><T k={`${v}.title`} /></span>
+                <span className="ep-body"><T k={`${v}.body`} /></span>
+                <VideoSource id={v} />
               </span>
-            </button>
+              <ItemTools list="videos" id={v} />
+            </ActionButton>
           ))}
+          <AddItem list="videos" label="Add video" />
         </div>
         <div className="bookend">
-          <b>
-            “I&apos;m Andrew Leyba, here with Dr. Peter Litchfield. For more information, come to
-            infinityonerespiration.com. We&apos;ll see you there.”
-          </b>
+          <b><T k="videos.signoff" /></b>
         </div>
       </div>
       <VideoModal video={active} onClose={() => setActive(null)} />
@@ -224,33 +209,34 @@ export function VideoFeature() {
 
 /** Opens the visitor's email app with the message pre-filled; nothing is sent from the page itself. */
 export function ContactForm() {
+  const { plain } = useContent()
   const [submitted, setSubmitted] = useState(false)
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
     const field = (name: string) => String(data.get(name) ?? '').trim()
-    const subject = `CapnoGO inquiry from infinityonerespiration.com — ${field('name')}`
+    const subject = `${plain('contact.subject')} — ${field('name')}`
     const body = `Name: ${field('name')}\nEmail: ${field('email')}\n\n${field('message')}`
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    window.location.href = `mailto:${plain('contact.email')}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setSubmitted(true)
   }
 
   return (
     <form className="foot-form" onSubmit={onSubmit}>
-      <input type="text" name="name" placeholder="Your name" aria-label="Your name" autoComplete="name" required />
-      <input type="email" name="email" placeholder="Email" aria-label="Email" autoComplete="email" required />
+      <input type="text" name="name" placeholder={plain('contact.namePlaceholder')} aria-label={plain('contact.namePlaceholder')} autoComplete="name" required />
+      <input type="email" name="email" placeholder={plain('contact.emailPlaceholder')} aria-label={plain('contact.emailPlaceholder')} autoComplete="email" required />
       <textarea
         name="message"
         rows={4}
-        placeholder="What are you breathing for? Training, therapy, birthing education, a department…"
+        placeholder={plain('contact.messagePlaceholder')}
         aria-label="Message"
       />
-      <button className="btn btn-teal" type="submit" style={{ justifySelf: 'start' }}>
-        Send message
-      </button>
+      <ActionButton className="btn btn-teal" type="submit" style={{ justifySelf: 'start' }}>
+        <T k="contact.button" />
+      </ActionButton>
       <p role="status" style={{ fontSize: 13.5 }}>
-        {submitted && 'Your message is ready in your email app — press send there to reach us.'}
+        {submitted && plain('contact.sent')}
       </p>
     </form>
   )
@@ -311,9 +297,9 @@ export function AmbientSound() {
   }
 
   return (
-    <button className={`soundbtn${on ? ' playing' : ''}`} type="button" aria-pressed={on} onClick={toggle}>
+    <ActionButton className={`soundbtn${on ? ' playing' : ''}`} aria-pressed={on} onClick={toggle}>
       <span className="dot" aria-hidden="true" />
-      <span>{on ? 'Ambient drone on — tap to mute' : 'Sound off — tap for ambient drone'}</span>
-    </button>
+      <span><T k={on ? 'sound.on' : 'sound.off'} /></span>
+    </ActionButton>
   )
 }

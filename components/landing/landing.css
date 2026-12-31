@@ -21,7 +21,7 @@
   .btn-primary{background:var(--teal-dark);color:#fff}
   .btn-teal{background:var(--teal);color:#fff}
   .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-  .hero-stats{display:flex;gap:0;margin-top:32px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
+  .hero-stats{display:flex;gap:22px 0;margin-top:32px;border-top:1px solid var(--line);padding-top:20px;flex-wrap:wrap}
   .stat{padding-right:26px;margin-right:26px;border-right:1px solid var(--line)}
   .stat:last-child{border:0}
   .stat b{font-family:var(--font-newsreader),Georgia,serif;font-size:28px;display:block;line-height:1}
@@ -95,6 +95,7 @@
   .about-card h3{font-size:24px;margin-bottom:10px}
   .about-card p{color:var(--muted);font-size:15.5px}
   .about-card p+p{margin-top:10px}
+  .item-img{width:100%;max-height:460px;object-fit:cover;border-radius:14px;margin-bottom:14px}
   /* Contact + footer as on live site */
   .sitefoot{background:var(--teal-dark);color:#f0dfae;margin-top:0;border-top:4px solid var(--saffron)}
   .sitefoot a{color:#fff}

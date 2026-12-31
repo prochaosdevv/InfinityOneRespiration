@@ -1,0 +1,58 @@
+/* Login */
+.admin-login{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:var(--bg);color:var(--ink);font-family:var(--font-manrope),system-ui,sans-serif;overflow:auto}
+.admin-login form{width:100%;max-width:400px;display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+.admin-login h1{font-family:var(--font-newsreader),Georgia,serif;font-size:30px;font-weight:600}
+.admin-login p{font-size:15px;color:var(--muted)}
+.admin-login label,.admin-settings label{display:grid;gap:5px;font-size:13.5px;font-weight:700}
+.admin-login input,.admin-settings textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px 12px;font-size:15px;font-weight:400}
+.admin-login button,.admin-bar .admin-save{background:var(--teal);color:#fff;border-radius:999px;padding:10px 20px;font-weight:800;cursor:pointer}
+.admin-login .admin-error,.admin-bar .admin-error{color:#b42318;font-weight:700}
+.admin-login .admin-error:empty{display:none}
+.admin-login button:disabled,.admin-bar button:disabled{opacity:.5;cursor:default}
+
+/* Toolbar */
+.landing-editor{--bottom-padding:84px}
+.admin-bar{position:fixed;inset:auto 0 0 0;z-index:120;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;background:var(--surface);color:var(--ink);border-top:2px solid var(--saffron);font-family:var(--font-manrope),system-ui,sans-serif;font-size:14px;box-shadow:0 -10px 30px rgba(18,16,42,.2)}
+.admin-bar button,.admin-bar a{min-height:40px;min-width:40px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;font-weight:700;cursor:pointer;color:var(--ink);text-decoration:none}
+.admin-bar .admin-save{color:#fff;border-color:transparent}
+.admin-bar span{flex:1;min-width:200px;color:var(--muted)}
+
+/* More texts */
+.admin-settings{position:fixed;top:0;right:0;bottom:62px;z-index:110;width:min(400px,100%);overflow:auto;padding:22px;background:var(--surface);color:var(--ink);border-left:1px solid var(--line);font-family:var(--font-manrope),system-ui,sans-serif;box-shadow:-10px 0 30px rgba(18,16,42,.2)}
+.admin-settings h2{font-family:var(--font-newsreader),Georgia,serif;font-size:26px;font-weight:600}
+.admin-settings p{font-size:14px;color:var(--muted)}
+.admin-settings fieldset{display:grid;gap:12px;margin-top:22px}
+.admin-settings legend{font-weight:800;color:var(--teal);margin-bottom:8px}
+
+/* Editable text and images on the page */
+.landing-editor .io-edit{white-space:pre-wrap;cursor:text;border-radius:4px;outline:1px dashed transparent;outline-offset:3px;transition:outline-color .15s}
+.landing-editor .io-edit:hover{outline-color:var(--saffron)}
+.landing-editor .io-edit:focus{outline:2px solid var(--saffron)}
+.landing-editor .io-edit:empty{display:inline-block;min-width:60px;min-height:1em;outline-color:var(--saffron)}
+/* Buttons are plain boxes in the editor, so give them back their button layout */
+.landing-editor .aud-tab{display:inline-flex;align-items:center;min-height:44px}
+.landing-editor .int-photo,.landing-editor .episode,.landing-editor .soundbtn{cursor:default}
+/* Upload, add, move and remove buttons */
+.landing-editor .io-tool,.landing-editor .io-add,.landing-editor .io-item-tools button{display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:36px;background:#fffaf0;color:#1b1745;border:2px solid var(--saffron);border-radius:999px;padding:5px 14px;font:800 13.5px/1.2 var(--font-manrope),sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+.landing-editor .io-add{border-style:dashed;min-height:44px}
+.landing-editor .io-tool:focus-within,.landing-editor .io-add:focus-visible,.landing-editor .io-item-tools button:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.landing-editor .io-tool input{position:absolute;width:1px;height:1px;opacity:0}
+.landing-editor .io-tool-over{position:absolute;top:14px;left:14px;z-index:2}
+.landing-editor .io-tools-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.landing-editor :has(> .io-item-tools){position:relative}
+.landing-editor .io-item-tools{position:absolute;top:-14px;right:0;z-index:3;display:flex;gap:4px;opacity:.55}
+.landing-editor :hover > .io-item-tools,.landing-editor .io-item-tools:focus-within{opacity:1}
+.landing-editor .io-item-tools button{min-height:28px;min-width:28px;padding:2px 7px}
+.landing-editor .signals{row-gap:34px;margin-top:44px}
+.landing-editor .signals .io-item-tools{top:-30px}
+.landing-editor .hero-stats{row-gap:46px;padding-top:46px;align-items:center}
+.landing-editor .hero-stats .io-item-tools{top:-36px;right:auto;left:0}
+.landing-editor .stat:has(+ .io-add){border:0}
+.landing-editor .io-video{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;font-size:13.5px}
+.landing-editor .io-video input[type=url]{flex:1;min-width:180px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px 10px}
+.landing-editor .io-video em{width:100%;color:var(--teal);font-weight:700}
+
+@media (prefers-color-scheme:dark){
+  .admin-login button,.admin-bar .admin-save{color:#1b1745}
+  .admin-login .admin-error,.admin-bar .admin-error{color:#ff9d8f}
+}

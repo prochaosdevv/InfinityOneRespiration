@@ -1,4 +1,6 @@
 export const API_URL = process.env.NEXT_PUBLIC_API;
+/** Editable page content (infinityone-api). Everything else uses API_URL. */
+export const CONTENT_API_URL = process.env.NEXT_PUBLIC_CONTENT_API;
 export const SITE_ID = process.env.NEXT_PUBLIC_SITE_ID;
 export const IMAGE_URL= "https://capno-product-image.s3.amazonaws.com";
 export const STATIC_PRICE = Number(process.env.NEXT_PUBLIC_STATIC_PRICE ?? 250);

@@ -8,10 +8,10 @@ export const BRAND_THEME_CLASS = `io-theme ${newsreader.variable} ${manrope.vari
 
 export const SHOP_HREF = '/shopping'
 
-export const NAV = [
-  { href: '/', label: 'CapnoGO®' },
-  { href: SHOP_HREF, label: 'Shop' },
-  { href: '/#interviews', label: 'Videos' },
-  { href: '/#about', label: 'About' },
-  { href: '/#contact', label: 'Contact' },
+export const NAV: { href: string; text: string }[] = [
+  { href: '/', text: 'nav.home' },
+  { href: SHOP_HREF, text: 'nav.shop' },
+  { href: '/#interviews', text: 'nav.videos' },
+  { href: '/#about', text: 'nav.about' },
+  { href: '/#contact', text: 'nav.contact' },
 ]

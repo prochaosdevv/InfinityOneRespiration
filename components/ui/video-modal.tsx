@@ -13,6 +13,14 @@ interface VideoModalProps {
   onClose: () => void
 }
 
+/** YouTube and Vimeo pages can't play in a <video>, so they get their own player. */
+function embedUrl(url: string) {
+  const youtube = url.match(/^https?:\/\/(?:(?:www|m)\.)?(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/)
+  if (youtube) return `https://www.youtube-nocookie.com/embed/${youtube[1]}?autoplay=1&rel=0`
+  const vimeo = url.match(/^https?:\/\/(?:www\.|player\.)?vimeo\.com\/(?:video\/)?(\d+)/)
+  return vimeo && `https://player.vimeo.com/video/${vimeo[1]}?autoplay=1`
+}
+
 export function VideoModal({ video, onClose }: VideoModalProps) {
   useEffect(() => {
     if (!video) return
@@ -28,6 +36,7 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
   }, [video, onClose])
 
   if (!video) return null
+  const embed = embedUrl(video.url)
 
   return (
     <div className="fixed inset-0 z-110 flex items-center justify-center p-4">
@@ -46,13 +55,23 @@ export function VideoModal({ video, onClose }: VideoModalProps) {
         </button>
 
         <div className="flex h-[85vh] items-center justify-center overflow-hidden rounded-2xl bg-black shadow-2xl animate-fadeIn">
-          <video
-            key={video.url}
-            src={video.url}
-            controls
-            autoPlay
-            className="h-full w-full object-contain"
-          />
+          {embed ? (
+            <iframe
+              src={embed}
+              title={video.title}
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowFullScreen
+              className="h-full w-full"
+            />
+          ) : (
+            <video
+              key={video.url}
+              src={video.url}
+              controls
+              autoPlay
+              className="h-full w-full object-contain"
+            />
+          )}
         </div>
         <p className="mt-3 text-center text-sm font-medium text-white">{video.title}</p>
       </div>
